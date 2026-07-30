@@ -20,6 +20,9 @@ const formMessage = document.querySelector("#formMessage");
 const loanList = document.querySelector("#loanList");
 const emptyState = document.querySelector("#emptyState");
 const activeCount = document.querySelector("#activeCount");
+const alertOverlay = document.querySelector("#alertOverlay");
+const alertText = document.querySelector("#alertText");
+const alertCloseBtn = document.querySelector("#alertCloseBtn");
 
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
@@ -84,6 +87,23 @@ function showMessage(message) {
   formMessage.textContent = message;
 }
 
+function showRestrictiveAlert(message) {
+  alertText.textContent = message;
+  alertOverlay.hidden = false;
+}
+
+function closeRestrictiveAlert() {
+  alertOverlay.hidden = true;
+}
+
+alertCloseBtn.addEventListener("click", closeRestrictiveAlert);
+alertOverlay.addEventListener("click", (event) => {
+  if (event.target === alertOverlay) closeRestrictiveAlert();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !alertOverlay.hidden) closeRestrictiveAlert();
+});
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const equipment = equipmentCatalog.find((item) => item.id === equipmentSelect.value);
@@ -96,7 +116,7 @@ form.addEventListener("submit", (event) => {
     return;
   }
   if (borrower.length < 3) {
-    showMessage("El nombre del solicitante debe tener al menos 3 caracteres, sin contar espacios iniciales o finales.");
+    showRestrictiveAlert("El nombre del solicitante debe tener al menos 3 caracteres.");
     return;
   }
   if (returnDate < loanDate) {

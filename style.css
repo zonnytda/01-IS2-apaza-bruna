@@ -64,3 +64,27 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 2rem; color: var(
   .layout { grid-template-columns: 1fr; margin-top: 1.25rem; }
 }
 @media (max-width: 420px) { .two-columns { grid-template-columns: 1fr; gap: 0; } }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 37, 69, .55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 100;
+}
+.modal-overlay[hidden] { display: none; }
+.modal-box {
+  background: white;
+  border-top: 5px solid var(--danger);
+  border-radius: 10px;
+  max-width: 380px;
+  width: 100%;
+  padding: 1.5rem;
+  box-shadow: 0 12px 32px rgba(11, 37, 69, .25);
+}
+.modal-box h3 { color: var(--danger); font-size: 1.05rem; margin-bottom: .55rem; }
+.modal-box p { color: var(--ink); margin-bottom: 1.1rem; }
+.modal-box .primary { margin-top: 0; }
