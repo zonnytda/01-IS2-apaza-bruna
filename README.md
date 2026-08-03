@@ -38,6 +38,6 @@ Antes, cuando el campo "Solicitante" tenía menos de 3 caracteres, el sistema so
 
 ## Entrega
 
-- URL del repositorio individual.
+- URL del repositorio individual. https://github.com/zonnytda/01-IS2-apaza-bruna
 - URL pública de GitHub Pages. https://zonnytda.github.io/01-IS2-apaza-bruna/
 - README actualizado con los dos casos de prueba.
